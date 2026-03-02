@@ -1,0 +1,218 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  padding: 15px;
+  margin: 0;
+}
+
+h1 { font-size: 1.5rem; margin-bottom: 10px; color: #333; }
+h2 { font-size: 1.1rem; margin-bottom: 8px; color: #333; }
+
+/* NAVIGASI */
+.nav-slide {
+  margin-bottom: 15px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 5px;
+}
+.nav-slide button {
+  background: none;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #666;
+  border-bottom: 3px solid transparent;
+}
+.nav-slide button:hover { color: #0ea5e9; }
+.nav-slide button.active {
+  color: #0ea5e9;
+  border-bottom: 3px solid #0ea5e9;
+}
+
+/* LAYOUT KARTU KECIL (1/5 Ukuran) */
+.grid-container {
+  display: grid;
+  /* Membuat 5 kolom jika layar lebar, responsif jika sempit */
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); 
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.grid-container-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.card {
+  background: white;
+  padding: 10px; /* Dikecilkan dari 20px */
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  border-left: 3px solid #0ea5e9; /* Lebih tipis */
+  transition: transform 0.2s;
+}
+.card.clickable { cursor: pointer; }
+.card.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,.1);
+}
+
+.text-label {
+  font-size: 10px; /* Lebih kecil */
+  color: #666;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.text-value {
+  font-size: 18px; /* Dikecilkan drastis dari 28px */
+  font-weight: bold;
+  color: #333;
+}
+
+.text-cyan { color: #0ea5e9; }
+.text-red { color: #ef4444; }
+.text-green { color: #10b981; }
+
+/* GRAFIK (1/3 Ukuran) */
+.chart-box {
+  background: white;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  margin-top: 10px;
+  /* Tinggi diperkecil jadi 130px (sekitar 1/3 dari default 400px) */
+  height: 180px; 
+  position: relative;
+}
+.chart-box h2 {
+  font-size: 0.9rem; /* Judul grafik kecil */
+  margin-bottom: 5px;
+}
+
+/* FILTER */
+.filter {
+  background: white;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.filter-group label { font-size: 10px; color: #666; }
+.filter button {
+  height: 32px;
+  padding: 0 15px;
+  background: #0ea5e9;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+.filter button:hover { background: #0284c7; }
+
+select, input[type="text"], input[type="number"], input[type="date"] {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  min-width: 100px;
+}
+
+/* FORM INPUT */
+.form-container {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.05);
+  margin-bottom: 15px;
+}
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.form-group {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  font-size: 11px;
+  margin-bottom: 3px;
+  color: #666;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px; /* Ukuran normal untuk input form agar mudah diisi */
+}
+
+/* BUTTONS */
+.btn-group { display: flex; gap: 10px; }
+.btn-simpan {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 5px;
+}
+.btn-simpan:hover { background: #059669; }
+
+.btn-pdf {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+.btn-pdf:hover { background: #dc2626; }
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-size: 12px; /* Ukuran font tabel dikecilkan */
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 6px; /* Padding tabel dikecilkan */
+  text-align: left;
+}
+th {
+  background: #0ea5e9;
+  color: white;
+  position: sticky;
+  top: 0;
+  font-size: 11px;
+}
+tr:nth-child(even) { background-color: #f9fafb; }
+
+/* HEADER PASIEN */
+.header-pasien {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
